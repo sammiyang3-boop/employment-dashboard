@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>就業情報看板 - 後台管理系統</title>
+  <!-- 載入 Decap CMS 的 CDN -->
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+</head>
+<body>
+  <script>
+    // 配置 Decap CMS 欄位與 GitHub 儲存路徑
+    CMS.init({
+      config: {
+        // 告知 CMS 使用 GitHub 進行驗證登入與資料寫入
+        backend: {
+          name: 'git-gateway',
+          branch: 'main' // 您的 GitHub 預設分支
+        },
+        media_folder: 'assets',
+        public_folder: '/assets',
+        // 定義後台輸入的集合 (Collections)
+        collections: [
+          {
+            name: 'dashboard_data',
+            label: '就業看板數據設定',
+            files: [
+              {
+                file: 'data.json',
+                name: 'data',
+                label: '本月看板數值',
+                fields: [
+                  { label: '本月有效職缺 (KPI)', name: 'kpi_jobs', widget: 'number' },
+                  { label: '求職登記人數 (KPI)', name: 'kpi_seekers', widget: 'number' },
+                  { label: '媒合成功人次 (KPI)', name: 'kpi_matched', widget: 'number' },
+                  { label: '促進就業專案補助 (KPI)', name: 'kpi_subsidies', widget: 'number' },
+                  {
+                    label: '熱門徵才產業',
+                    name: 'industries',
+                    widget: 'list',
+                    fields: [
+                      { label: '產業名稱', name: 'name', widget: 'string' },
+                      { label: '職缺數量', name: 'value', widget: 'number' }
+                    ]
+                  },
+                  {
+                    label: '特定對象與專案佔比',
+                    name: 'targets',
+                    widget: 'list',
+                    fields: [
+                      { label: '身分別名稱', name: 'name', widget: 'string' },
+                      { label: '比例或人數', name: 'value', widget: 'number' }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    });
+  </script>
+</body>
+</html>
