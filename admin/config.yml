@@ -1,0 +1,34 @@
+# 指定您的 GitHub 儲存庫 (請將 YOUR_GITHUB_USERNAME 替換成您的 GitHub 帳號)
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/employment-dashboard
+  branch: main
+
+media_folder: assets
+public_folder: /assets
+
+collections:
+  - name: dashboard_data
+    label: 就業看板數據設定
+    files:
+      - file: data.json
+        name: data
+        label: 本月看板數值
+        fields:
+          - { label: "本月有效職缺 (KPI)", name: "kpi_jobs", widget: "number" }
+          - { label: "求職登記人數 (KPI)", name: "kpi_seekers", widget: "number" }
+          - { label: "媒合成功人次 (KPI)", name: "kpi_matched", widget: "number" }
+          - { label: "促進就業專案補助 (KPI)", name: "kpi_subsidies", widget: "number" }
+          - label: "熱門徵才產業"
+            name: "industries"
+            widget: "list"
+            fields:
+              - { label: "產業名稱", name: "name", widget: "string" }
+              - { label: "職缺數量", name: "value", widget: "number" }
+          - label: "特定對象與專案佔比"
+            name: "targets"
+            widget: "list"
+            fields:
+              - { label: "身分別名稱", name: "name", widget: "string" }
+              - { label: "比例或人數", name: "value", widget: "number" }
+
